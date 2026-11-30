@@ -1,4 +1,5 @@
-﻿define m = Character("Eufrid", callback=make_blips({
+﻿#Character Names + Voices
+define m = Character("Eufrid", callback=make_blips({
     "talk": "audio/SFX_Vox_Eufrid_Talk_P01.FLAC",
     "yell": "audio/SFX_Vox_Eufrid_Yell_P01.FLAC"
 }))
@@ -20,8 +21,8 @@ define s = Character("Siofra", callback=make_blips({
 }))
 
 define w = Character ("Walaram", callback=make_blips({
-    "talk": "audio/SFX_Vox_Eufrid_Talk_P01.FLAC",
-    "yell": "audio/SFX_Vox_Eufrid_Yell_P01.FLAC"
+    "talk": "audio/SFX_Vox_Walaram_Talk_P02.OGG",
+    "yell": "audio/SFX_Vox_Walaram_Yell_P02.OGG"
 }))
 
 define em = Character("Emil & Eufrid", callback=make_blips({
@@ -30,35 +31,36 @@ define em = Character("Emil & Eufrid", callback=make_blips({
 }))
 
 define v = Character ("Man", callback=make_blips({
-    "talk": "audio/SFX_Vox_Eufrid_Talk_P01.FLAC",
-    "yell": "audio/SFX_Vox_Eufrid_Yell_P01.FLAC"
+    "talk": "audio/SFX_Vox_DefaultM_Talk_P01.OGG",
+    "yell": "audio/SFX_Vox_DefaultM_Yell_P02.OGG"
 }))
 
 define ow = Character ("Old Woman", callback=make_blips({
-    "talk": "audio/SFX_Vox_Eufrid_Talk_P01.FLAC",
-    "yell": "audio/SFX_Vox_Eufrid_Yell_P01.FLAC"
+    "talk": "audio/SFX_Vox_DefaultF_Talk_P01.OGG",
+    "yell": "audio/SFX_Vox_DefaultF_Yell_P02.OGG"
 }))
 
 define om = Character ("Old Man", callback=make_blips({
-    "talk": "audio/SFX_Vox_Eufrid_Talk_P01.FLAC",
-    "yell": "audio/SFX_Vox_Eufrid_Yell_P01.FLAC"
+    "talk": "audio/SFX_Vox_DefaultM_Talk_P01.OGG",
+    "yell": "audio/SFX_Vox_DefaultM_Yell_P02.OGG"
 }))
 
 define t = Character ("Visitor", callback=make_blips({
-    "talk": "audio/SFX_Vox_Eufrid_Talk_P01.FLAC",
-    "yell": "audio/SFX_Vox_Eufrid_Yell_P01.FLAC"
+    "talk": "audio/SFX_Vox_DefaultM_Talk_P01.OGG",
+    "yell": "audio/SFX_Vox_DefaultM_Yell_P02.OGG"
 }))
 
 define yw = Character ("Young Woman", callback=make_blips({
-    "talk": "audio/SFX_Vox_Eufrid_Talk_P01.FLAC",
-    "yell": "audio/SFX_Vox_Eufrid_Yell_P01.FLAC"
+    "talk": "audio/SFX_Vox_DefaultF_Talk_P01.OGG",
+    "yell": "audio/SFX_Vox_DefaultF_Yell_P02.OGG"
 }))
 
 define wm = Character ("Watchman", callback=make_blips({
-    "talk": "audio/SFX_Vox_Eufrid_Talk_P01.FLAC",
-    "yell": "audio/SFX_Vox_Eufrid_Yell_P01.FLAC"
+    "talk": "audio/SFX_Vox_DefaultM_Talk_P01.OGG",
+    "yell": "audio/SFX_Vox_DefaultM_Yell_P02.OGG"
 }))
 
+#Character Sprites
 image Emil happy = "Emil.png"
 image Emil sad = "EmilSad.png"
 image Emil smirk = "EmilSmirk.png"
@@ -78,6 +80,8 @@ image Walaram question = "WalMog.png"
 image Walaram concern  = "WalNeutral.png"
 
 image drunk = "images/DrunkMan.png"
+
+#Locations
 image bakery1 = "images/BakeryFinal.png"
 image Bakery_Night = "images/BakeryNight.png"
 image nothing = "images/Blank.jpg"
@@ -94,10 +98,14 @@ image Forest_Night = "images/Forest2.png"
 image Field = "images/Field.png"
 image Field_Night = "images/Field_Night.png"
 
+#Music
 define audio.towntune = "audio/MX_Town_loop.OGG"
 define audio.festivaltune = "audio/MX_Festival_Draft1.mp3"
-define audio.sirensong = "audio/VO_Siren_01.ogg"
+define audio.sirensong = "audio/VO_Siren_01.OGG"
+define audio.night = "audio/MX_Night_V1.OGG"
+define audio.emotional = "audio/MX_Night_V1.OGG"
 
+#Defaults
 default visited = set()
 default investigated = set()
 default did_bakery = False
@@ -126,8 +134,8 @@ default Search_Town = False
 default oldCouple = False
 default Watchman = False
 default WalaramSearch = False
-# SCREENS 
 
+# Screen for Bakery (Night3 Visit)
 screen Bakery_Night():
     imagemap:
         ground "images/BakeryNight.png"
@@ -139,6 +147,7 @@ screen Bakery_Night():
     if tooltip:
         text "[tooltip]" xalign 0.5 yalign 0.75
 
+#Screen for Lake (Night3 Visit)
 screen Lake_Cordula():
     imagemap:
         ground "images/Lake_Cordula.png"
@@ -150,44 +159,75 @@ screen Lake_Cordula():
     if tooltip:
         text "[tooltip]" xalign 0.5 yalign 0.75
 
-screen forest_path():
+# Screen for Bakery (1st visit)
+screen Bakery():
     imagemap:
         ground "images/BakeryFinal.png"
-        hotspot (233, 345, 419, 191) action Return("Bread")      tooltip "Bread"
-        hotspot (660, 164, 406, 177) action Return("Jars")       tooltip "Jars"
-        hotspot (664, 628, 372, 108) action Return("Pastries")   tooltip "Pastries"
+        hotspot (233, 345, 419, 191) action Return("Bread") tooltip "Bread"
+        hotspot (660, 164, 406, 177) action Return("Jars") tooltip "Jars"
+        hotspot (664, 628, 372, 108) action Return("Pastries") tooltip "Pastries"
         hotspot (0, 611, 394, 247)   action Return("FreshBread") tooltip "Fresh Bread"
 
     $ tooltip = GetTooltip()
     if tooltip:
         text "[tooltip]" xalign 0.5 yalign 0.75
 
-# START OF GAME
+# Screen for Lake (1st visit)
+screen lake():
+    imagemap:
+        ground ("images/Lake1.png" if "Glow" in investigated else "images/Lake1.png")
+        hover "images/LakeGlow.png"
+        hotspot (4, 371, 530, 181) action Return("Fence") tooltip "Fence"
+        hotspot (646, 26, 1245, 428) action Return ("Forest") tooltip "Forest"
+        if "Glow" not in investigated:
+            hotspot (1511, 549, 351, 150) action Return ("Glow") tooltip "?"
+
+
+    $ tooltip = GetTooltip()
+    if tooltip:
+        text "[tooltip]" xalign 0.5 yalign 0.75
+
+#Screen for Fountain investigation (Filler screen)
+screen FountainInvest():
+    imagemap:
+        ground ("images/Fountain1.png")
+        hotspot (1418, 303, 298, 282) action Return("Cat") tooltip "???"
+        hotspot (618, 167, 704, 503) action Return ("Fountain_") tooltip "Fountain"
+        hotspot (200, 0, 193, 380) action Return ("Alley") tooltip "Alley"
+
+    $ tooltip = GetTooltip()
+    if tooltip:
+        text "[tooltip]" xalign 0.5 yalign 0.75
+
+
+# Start of game
 label start:
     "Freedom and Life are earned by those alone who conquer them each day anew."
     "To live is to keep moving forward, no matter what."
     "The world does not wait for anyone."
     m "..."
-    "You need to get moving"
+    "You need to get moving."
     m "..."
     "There is no point in standing around."
     m "..."
 
     jump town
 
+#Intro dialogue
 label town: 
     scene town with fade
     play music towntune fadein 1.0
     "The year was 18xx. The town of Kleinsee was busy preparing for its biggest event of the year. The Mid-Autumn Festival."
     "The festival brought in guests from all across the country."
-    "The Mid-Autumn Festival was a yearly event that took place over the course of three days. It was full of local foods and fun."
+    "The Mid-Autumn Festival is a yearly event that took place over the course of three days. It was full of local foods and fun."
     "On the final day, there is a large dance that involves both the townsfolk and any visitors. That was what made the final day the most popular."
 
     m "And with that preparations for tomorrow are complete!" (cb_mood="yell")
     "I had just finished up all my prep work for the festival. This year I was helping my parents with their stall for the festival."
-    "I normally just had a minor vending role but this year they let me participate in the whole set-up. I felt a bit nervous, but was ready for this new role."
+    "I normally just had a minor vending role, but this year they let me participate in the whole set-up. I felt a bit nervous, but was ready for this new role."
     m "Now that I have some free time I might as well wander around for a bit."
 
+#First exploration
 label town_menu:
     if did_bakery and did_cordula and did_wander and did_stay:
         jump MeetUp1
@@ -212,16 +252,14 @@ label town_menu:
             jump StayHere
    
 
-   
+#Cordula first appearence   
 label Search_Cordula:
 "Cordula was a friend I have had ever since my childhood. She moved to Kleinsee when she was eight, and we had been friends ever since."
 "She spent most of her free time around the fountain. It was there that she liked to play her Harmonica for tips."
 play audio "audio/SFX_footstep_dirt.FLAC"
 scene Fountain
 "Cordula was gracefully playing her Harmonica in the middle of the fountain square. She had garnered a small crowd."
-# Add sound effects here. Some for crowd + possibly find a harmonica track.
 "I watched her for a couple of minutes, enjoying the serene music, until she reached the end of her song. She then looked up and finally noticed me."
-
 show Cordula happy
 c "To what do I owe the pleasure?"
 "Cordula gave me a sly look."
@@ -249,7 +287,7 @@ hide Cordula with dissolve
 jump town_menu
 
 
-
+#Siofra first appearence
 label wander:
 scene Stalls with fade
 "I went to look at the rest of the festival stalls. I hadn't been able to get a look at any while I was setting up our stall."
@@ -280,10 +318,10 @@ s "I hope so as well."
 hide Siofra with dissolve
 "The way she smiled frightened me a bit. It reminded me of a rabid horse I had a run-in with as a child." 
 "But I wasn't one to judge off of appearances, so I tried to keep that thought out of my mind."
-# See if players like openish mouth for each time character is speaking. 
 
 jump town_menu
 
+#Walaram first appearence
 label StayHere:
     scene town
 "I went and went towards a bench on the side of the walkway."
@@ -296,7 +334,6 @@ w "How might you be doing today?"
 "There were a lot of people in our town who weren't too fond of him. I somewhat tolerated him, so he gravitated towards me."
 m "I'm doing just fine. How about yourself?"
 "I personally wasn't a huge fan of Walaram's personality. He was always prying. I found it rather annoying."
-# This might not make sense.
 show Walaram question
 w "I'm doing dandy as usual, but I was wondering something?"
 "{i}Here we go. Time for what he really wants...{/i}"
@@ -315,13 +352,13 @@ hide Walaram with dissolve
 
 jump town_menu
 
-
+#Bakery first appearence/Emil first appearence
 label bakery:
     play audio "audio/SFX_footstep_dirt.FLAC"
     scene bakery1
 
 label bakery_loop:
-    call screen forest_path
+    call screen Bakery
     $ spot = _return
 
     if spot == "Bread":
@@ -394,10 +431,12 @@ label after_chat:
     hide Emil with fade
     jump town_menu
 
+#First Night meeting
 label MeetUp1:
     stop music fadeout 1.0
     play audio "audio/SFX_footstep_dirt.FLAC"
     scene Fountain_Night with fade
+    play music night fadein 1.0
 "After all that excitement, it was almost dusk. Which meant it was almost time for my favorite part of the day."
 "Cordula, Emil and I had a daily tradition. Each day at dusk we would meet up in the Town Center and spend time together."
 "We had been doing this since we were kids. At first it was just an excuse to ditch our chores, but now it had become a tradition."
@@ -463,10 +502,14 @@ e "Yeah, I was getting tired too. I think I am going to head back."
 hide Emil with fade
 hide Cordula with fade
 label Night:
+stop music fadeout 1.0
 play audio "audio/SFX_footstep_dirt.FLAC"
 scene black
 "I went home and immediately went to my bed. I was exhausted from all the prep work I did today and it was already fairly late." 
 "I fell asleep with little struggle."
+
+#First day of festival
+label FestivalDay1:
 play audio "audio/Wake.mp3"
 show screen day_notify("Start of Day 1")
 # MC bedroom Placeholder in future?
@@ -488,7 +531,7 @@ show screen day_notify("Festival Day 1")
 play music festivaltune fadein 1.0
 "The crowds came in little time. I tended to the stall with fervor."
 "Throughout the day I overheard many different conversations."
-
+#First rumors section
 menu:
     "I focused in on talk of"
 
@@ -562,10 +605,12 @@ menu:
 "My energy was all but drained, but I still had to go and meet up with Cordula and Emil."
 stop music fadeout 1.0
 
+#First night meeting(Not counting night 0)
 label Night1:
 scene Fountain_Night with fade
 play audio "audio/SFX_footstep_dirt.FLAC"
 show screen day_notify("Night 1", icon="images/Moon.png")
+play music night fadein 1.0
 "When I reached the fountain, only Cordula had arrived. She was sitting on the fountain cleaning her harmonica."
 "The sun was just about to set and the fountain was awash with the colors from the sky. She looked up as I got closer."
 show Cordula happy with fade
@@ -605,6 +650,7 @@ if Lake:
 else: 
     jump street_start
 
+#If players looked at lake rumros
 label lake_start:
     "I told Emil and Cordula what I heard about the lake."
     show Emil smirk
@@ -644,20 +690,7 @@ c "Let us investigate this as quickly as possible. We all still have to work tom
 hide Cordula
 hide Emil
 
-screen lake():
-    imagemap:
-        ground ("images/Lake1.png" if "Glow" in investigated else "images/Lake1.png")
-        hover "images/LakeGlow.png"
-        hotspot (4, 371, 530, 181) action Return("Fence") tooltip "Fence"
-        hotspot (646, 26, 1245, 428) action Return ("Forest") tooltip "Forest"
-        if "Glow" not in investigated:
-            hotspot (1511, 549, 351, 150) action Return ("Glow") tooltip "?"
-
-
-    $ tooltip = GetTooltip()
-    if tooltip:
-        text "[tooltip]" xalign 0.5 yalign 0.75
-
+#First lake visit
 label lake_loop:
     show screen day_notify("Night 1 Investigation", icon="images/Moon.png")
     call screen lake
@@ -685,6 +718,7 @@ label lake_loop:
         "Emil tried to speak but Cordula shushed him before he could get out what he wanted to say."
         "We all stayed quiet, listening to the singing. After a couple of minutes it faded, and with that the glow also faded."
         stop music fadeout 1.0
+        play music night fadein 1.0
         hide Cordula with dissolve
 
     $ investigated.add(spot)
@@ -694,6 +728,7 @@ label lake_loop:
 
 jump lake_loop
 
+#End of lake investigation
 label lake_investigated:
     m "I think we looked at everything around here. Should we start heading back?"
     show Cordula open with fade
@@ -721,6 +756,7 @@ label lake_investigated:
     "It had a cadence to it that I had never heard before. It was almost inhuman."
     jump EndNight1
 
+#If players picked noises
 label street_start:
 if Noises:
     "I told Cordula and Emil what I heard about mysterious noises in the street."
@@ -740,6 +776,7 @@ if Noises:
     "They had only been installed recently, most likely to help this year's festival."
     "We soon reached our destination and began to start our questioning."
 
+#First night questioning
 label Questioning1:
     show screen day_notify("Night 1 Questioning", icon="images/Moon.png")
     if ElderlyWoman and WorkingMan and YoungVisitor:
@@ -807,7 +844,9 @@ label EndQuestioning1:
     "I walked home thinking about what I learned today."
     jump EndNight1
 
+#End of night 1 (Converge Here)
 label EndNight1:
+    stop music fadeout 1.0
     play audio "audio/SFX_footstep_dirt.FLAC"
     scene black
     show screen day_notify("End of Night 1", icon="images/Moon.png")
@@ -831,7 +870,8 @@ label street_morn2:
     "My family's home was quite separated from the rest of town, so I found it rather odd to hear a baby."
     # add noise here
     jump morn2
-
+    
+#Start of festival day 2
 label morn2:
     show screen day_notify("Start of Day 2")
     "I went towards the town center, walking at a hurried pace."
@@ -847,7 +887,7 @@ label Stalls2:
     "The crowds came in soon after. Even more people showed up today."
     "I was kept busy for the majority of the day. There was a lull in the afternoon, many had elected to take a lunch at that time."
     "During that time I listened around for rumors."
-#reword this. 
+#Rumors day 2
 label rumors2:
     if Second and Lake2 or Noises2:
         jump EndRumors2
@@ -907,8 +947,11 @@ s "You don't need to do all that. Think nothing of this gift."
 hide Siofra with fade
 "Before I could get another word Siofra turned around and left with great haste."
 "The encounter left a strange taste in my mouth. I didn't know what to make of it."
+#Players get marbles here
 
+#Night 2
 label Fountain_Night2:
+    play music night fadein 1.0
     play audio "audio/SFX_footstep_dirt.FLAC"
     scene Fountain_Night
     show screen day_notify("Night 2", icon="images/Moon.png")
@@ -935,20 +978,8 @@ menu:
     "Looked Around":
         $LookedAround = True
         "I decided to search around while I wait."
-        jump FountainInvestigate
+        jump Fountain_Loop
 
-
-label FountainInvestigate:
-screen FountainInvest():
-    imagemap:
-        ground ("images/Fountain1.png")
-        hotspot (1418, 303, 298, 282) action Return("Cat") tooltip "???"
-        hotspot (618, 167, 704, 503) action Return ("Fountain_") tooltip "Fountain"
-        hotspot (200, 0, 193, 380) action Return ("Alley") tooltip "Alley"
-
-    $ tooltip = GetTooltip()
-    if tooltip:
-        text "[tooltip]" xalign 0.5 yalign 0.75
 
 label Fountain_Loop:
     show screen day_notify("Night 2 Investigation", icon="images/Moon.png")
@@ -975,6 +1006,7 @@ label Fountain_Loop:
         jump Night2
 
 jump Fountain_Loop
+#Start of night 2 talks
 label Night2:
 "I felt a tap upon my shoulder and turned around to see Emil."
 show Emil smirk
@@ -1065,10 +1097,13 @@ hide Cordula with dissolve
 "We continued to berate Emil for a couple more minutes."
 "After that we went our separate ways and I made my way home."
 play audio "audio/SFX_footstep_dirt.FLAC"
-
+stop music fadeout 1.0
+#End of night 2
 scene black
 show screen day_notify("End of Night 2", icon="images/Moon.png")
 "..."
+
+#Start of festival day 3
 show screen day_notify("Start of Day 3")
 "I awoke to the sun's rays blazing into my room."
 "I got up in surprise. I overslept!" 
@@ -1094,8 +1129,9 @@ play music festivaltune fadein 1.0
 "The second I restocked people would come and buy up the entire stock."
 "There was only lull during the day."
 "A show was set to take place at three, almost all of the stalls were empty."
-"I was able to listen in to the conversations had by the few stragglers. "
+"I was able to listen in to the conversations had by the few stragglers."
 
+#Rumors day 3
 label rumors3:
         if cat and mayor and Lake3 or Noises3:
             jump EndRumors3
@@ -1135,7 +1171,6 @@ menu:
         jump rumors3
 
 
-# For day 3 deaths and such have Cordula go to bakery at night!!!
 
 label EndRumors3:
     "The crowds came back with full force after the show ended."
@@ -1146,9 +1181,11 @@ label EndRumors3:
     stop music fadeout 1.0
     "I hoped the rest of the night would be uneventful. I was exhausted from work."
 
+#Day 3 of lake route
 if Lake:
     label Lake_Night3:
     stop music fadeout 1.0 # music wasn't stopping before this is just to make sure.
+    play music night fadein 1.0
     play audio "audio/SFX_footstep_dirt.FLAC"
     scene Fountain_Night with fade
     show screen day_notify("Night 3", icon="images/Moon.png")
@@ -1171,10 +1208,12 @@ if Lake:
     hide Emil with fade
     jump Night3_Questioning
 
+#Day 3 of noises route
 else:
     label Noises_Night3:
     stop music fadeout 1.0
     play audio "audio/SFX_footstep_dirt.FLAC"
+    play music night fadein 1.0
     scene Fountain_Night with fade 
     show screen day_notify("Night 3", icon="images/Moon.png")
     "The fountain area was almost fully empty when I arrived."
@@ -1199,6 +1238,7 @@ else:
     c "Let's search together. Wouldn't want one of us to find him then have to search for the other."
     m "True..."
 
+#Night 3 noises investigation
 label Search_Night3:
 
 menu:
@@ -1248,7 +1288,7 @@ label Search_Town:
     "There were still a few stragglers meandering about, so we started to ask them about Emil."
 
 label Night3_Questioning2:
-
+#Questioning for Night 3 (Noises)
 menu:
     "Who should I talk to?"
 
@@ -1380,7 +1420,7 @@ label EndSearch_Night3:
     jump EndOfDay3
     
 
-
+#Night 3 questioning (Lake)
 label Night3_Questioning:
     if youngwoman and Drunk and EmilDay3:
             jump Night3_QuestioningEnd
@@ -1455,6 +1495,7 @@ label Night3_QuestioningEnd:
     play music sirensong fadein 1.0
     "It sounded exactly like the singing we heard the other day."
     "I started to look for the voice."
+    #Lake night 3 investigation
     show screen day_notify("Night 3 Investigation", icon="images/Moon.png")
     call screen Lake_Cordula
     $ spot = _return
@@ -1483,6 +1524,7 @@ label Night3_QuestioningEnd:
 
 label CordulaFound:
     stop music fadeout 1.0 # another check to make sure music is actually stopping
+    play music emotional fadein 1.0
     "Emil snapped out of his trance suddenly."
     show Emil grim
     e "I have to get out of here. I can't stay any longer."
@@ -1505,6 +1547,7 @@ label CordulaFound:
     "I wore myself out quickly, so I decided to run back towards the town for help."
     play audio "audio/SFX_footstep_dirt.FLAC"
 
+#End of day 3/ first loop
 label EndOfDay3:
     scene Stalls_Night with vpunch
     "Once I made my way to the town, I immediately ran into a familiar face."
@@ -1528,6 +1571,7 @@ label EndOfDay3:
     "It felt like I was in a pit with no escape, and her voice was the only thing currently grounding me."
     "With that thought in mind. I took out the bag of marbles and rolled one on the ground."
     scene black
+    stop music fadeout 1.0
     "End of Day 3."
     "..."
     "Start of Day x" #CHEESY ASF
